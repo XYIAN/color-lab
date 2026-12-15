@@ -5,6 +5,44 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-14
+
+Platform modernisation. No features removed; the app looks and behaves the same apart from the fixes below.
+
+### Changed
+
+- **Next.js** 15.3 → 16.5, **React** 19.0 → 19.3, **TypeScript** 5 → 6, **ESLint** 9 → 10 with the native flat config.
+- **Tailwind CSS** 3.4 → 4.3 with CSS-first configuration; `tailwind.config.ts` removed.
+- Node 26 pinned in `.nvmrc` and `netlify.toml`; `engines.node` is `>=24`.
+- PrimeReact styles load into a dedicated `prime` cascade layer, so themed buttons and inputs render as the theme intends.
+- Background and icon images converted to WebP and resized: 7.6 MB → 0.1 MB. `favicon.ico`, `icon.png` and `apple-icon.png` are now real, correctly sized icons instead of three copies of a 1.3 MB PNG.
+- `sitemap.xml` is generated from `src/app/sitemap.ts` and points at the real deployment.
+- README rewritten to match the code.
+
+### Added
+
+- GitHub Actions CI (lint, typecheck, tests, build) and Dependabot.
+- Vitest + React Testing Library suite (60 tests).
+- `useMounted` hook; `generateGlassStyle` / `generateGlassCSS` utilities.
+
+### Fixed
+
+- A gradient angle of 0° rendered as 45°.
+- Quick-colour swatches could add a sixth colour stop.
+- `hexToRgba` returned `NaN` for three-digit hex.
+- Hydration mismatch on pages that read saved items from `localStorage`.
+- The page tree remounted once after hydration because the theme provider was added late.
+- Placeholder profile links on the About page.
+
+### Removed
+
+- Unused dependencies: `next-i18next`, `react-hook-form`, `@hookform/resolvers`, `zod`, `sass`, `autoprefixer`, `@eslint/eslintrc`.
+- Unused files: `src/styles/components.scss`, `public/themes/`.
+
+### Security
+
+- `npm audit`: 21 findings (3 critical, 9 high) → 0.
+
 ## [1.0.0] - 2024-12-19
 
 ### 🎉 Major Release - Complete Design System

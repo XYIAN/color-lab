@@ -79,9 +79,9 @@ export function ComponentPreview({ componentConfig, onSave }: ComponentPreviewPr
 
       case 'carousel':
         const carouselItems = content.items || [
-          { id: '1', title: 'Slide 1', content: 'First slide content', image: '/bg-1.png' },
-          { id: '2', title: 'Slide 2', content: 'Second slide content', image: '/bg-2.png' },
-          { id: '3', title: 'Slide 3', content: 'Third slide content', image: '/bg-3.png' },
+          { id: '1', title: 'Slide 1', content: 'First slide content', image: '/bg-1.webp' },
+          { id: '2', title: 'Slide 2', content: 'Second slide content', image: '/bg-2.webp' },
+          { id: '3', title: 'Slide 3', content: 'Third slide content', image: '/bg-3.webp' },
         ];
 
         const carouselTemplate = (item: (typeof carouselItems)[0]) => (

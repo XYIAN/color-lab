@@ -27,7 +27,7 @@ export function PageWrapper({ children }: PageWrapperProps) {
       {/* Cosmic Background */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20 cosmic-bg"
-        style={{ backgroundImage: 'url(/bg-3.png)' }}
+        style={{ backgroundImage: 'url(/bg-3.webp)' }}
       />
 
       {/* Content */}

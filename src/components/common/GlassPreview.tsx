@@ -65,7 +65,7 @@ export function GlassPreview({
       <div className="relative mb-6">
         <div
           className="w-full h-48 rounded-lg bg-linear-to-br from-purple-400 via-pink-500 to-red-500"
-          style={{ backgroundImage: 'url(/bg-3.png)', backgroundSize: 'cover' }}
+          style={{ backgroundImage: 'url(/bg-3.webp)', backgroundSize: 'cover' }}
         />
         <div
           className="absolute inset-4 rounded-lg flex items-center justify-center text-white font-semibold text-lg"

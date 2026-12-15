@@ -44,10 +44,12 @@ export const STORAGE_KEYS = {
   THEME_PREFERENCE: 'color-lab-theme',
 } as const;
 
+export const SITE_URL = 'https://bubble-lab.netlify.app';
+
 export const SOCIAL_LINKS = {
-  GITHUB: 'https://github.com/yourusername',
-  LINKEDIN: 'https://linkedin.com/in/yourusername',
-  WEBSITE: 'https://yourwebsite.com',
+  GITHUB: 'https://github.com/XYIAN',
+  REPO: 'https://github.com/XYIAN/color-lab',
+  WEBSITE: 'https://xyian.com',
 } as const;
 
 export const ANIMATION_DURATIONS = {

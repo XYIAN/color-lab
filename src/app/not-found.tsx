@@ -80,7 +80,7 @@ export default function NotFound() {
           <div className="mb-8 relative">
             <div className="inline-block animate-bounce">
               <Image
-                src="/icon-2.png"
+                src="/icon-2.webp"
                 alt="Color Lab Icon"
                 width={120}
                 height={120}
