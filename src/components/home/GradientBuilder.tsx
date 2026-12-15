@@ -9,6 +9,8 @@ import { generateGradientCSS, generateRandomGradient } from '@/utils/gradientUti
 import { GRADIENT_DIRECTIONS, DEFAULT_GRADIENT_ANGLES, DEFAULT_COLORS } from '@/constants';
 import { Gradient } from '@/types';
 
+const MAX_COLORS = 5;
+
 interface GradientBuilderProps {
   onSave?: (gradient: Gradient) => void;
 }
@@ -19,10 +21,8 @@ export function GradientBuilder({ onSave }: GradientBuilderProps) {
   const [angle, setAngle] = useState(45);
   const [name, setName] = useState('My Gradient');
 
-  const addColor = () => {
-    if (colors.length < 5) {
-      setColors([...colors, '#FFFFFF']);
-    }
+  const addColor = (color: string = '#FFFFFF') => {
+    setColors(current => (current.length < MAX_COLORS ? [...current, color] : current));
   };
 
   const removeColor = (index: number) => {
@@ -135,7 +135,7 @@ export function GradientBuilder({ onSave }: GradientBuilderProps) {
 
         {/* Color Controls */}
         <div>
-          <label className="block text-sm font-medium mb-2">Colors ({colors.length}/5)</label>
+          <label className="block text-sm font-medium mb-2">Colors ({colors.length}/{MAX_COLORS})</label>
           <div className="space-y-3">
             {colors.map((color, index) => (
               <div key={index} className="flex items-center gap-3">
@@ -162,10 +162,10 @@ export function GradientBuilder({ onSave }: GradientBuilderProps) {
                 )}
               </div>
             ))}
-            {colors.length < 5 && (
+            {colors.length < MAX_COLORS && (
               <Button
                 icon="pi pi-plus"
-                onClick={addColor}
+                onClick={() => addColor()}
                 label="Add Color"
                 severity="success"
                 text
@@ -181,13 +181,12 @@ export function GradientBuilder({ onSave }: GradientBuilderProps) {
             {DEFAULT_COLORS.map((color, index) => (
               <button
                 key={`${color}-${index}`}
-                onClick={() => {
-                  addColor();
-                  updateColor(colors.length, color);
-                }}
-                className="w-8 h-8 rounded border border-border hover:scale-110 transition-transform"
+                onClick={() => addColor(color)}
+                disabled={colors.length >= MAX_COLORS}
+                className="w-8 h-8 rounded border border-border hover:scale-110 transition-transform disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100"
                 style={{ backgroundColor: color }}
                 title={color}
+                aria-label={`Add ${color}`}
               />
             ))}
           </div>

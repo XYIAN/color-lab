@@ -4,6 +4,12 @@ import { useState, useCallback, useEffect } from 'react';
 import { Slider } from 'primereact/slider';
 import { InputNumber } from 'primereact/inputnumber';
 import { Button } from 'primereact/button';
+import {
+  GLASS_BLUR_RANGE,
+  GLASS_OPACITY_RANGE,
+  generateGlassCSS,
+  generateGlassStyle,
+} from '@/utils/gradientUtils';
 
 interface GlassPreviewProps {
   backgroundColor?: string;
@@ -49,11 +55,7 @@ export function GlassPreview({
     onSave?.(blur, opacity);
   }, [blur, opacity, onSave]);
 
-  const glassStyle = {
-    backdropFilter: `blur(${blur}px)`,
-    backgroundColor: backgroundColor.replace(/[\d.]+\)$/, `${opacity})`),
-    border: '1px solid rgba(255, 255, 255, 0.2)',
-  };
+  const glassStyle = generateGlassStyle(blur, opacity, backgroundColor);
 
   return (
     <div className="bg-card rounded-lg p-6 shadow-lg border border-border">
@@ -80,8 +82,8 @@ export function GlassPreview({
           <Slider
             value={blur}
             onChange={handleBlurChange}
-            min={0}
-            max={50}
+            min={GLASS_BLUR_RANGE.min}
+            max={GLASS_BLUR_RANGE.max}
             step={1}
             className="w-full"
           />
@@ -92,8 +94,8 @@ export function GlassPreview({
           <InputNumber
             value={opacity}
             onValueChange={handleOpacityChange}
-            min={0}
-            max={1}
+            min={GLASS_OPACITY_RANGE.min}
+            max={GLASS_OPACITY_RANGE.max}
             step={0.01}
             minFractionDigits={2}
             maxFractionDigits={2}
@@ -117,9 +119,7 @@ export function GlassPreview({
       <div className="mt-4">
         <label className="block text-sm font-medium mb-2">CSS Code</label>
         <code className="text-sm bg-muted p-3 rounded block overflow-x-auto">
-          {`backdrop-filter: blur(${blur}px);
-background-color: ${backgroundColor.replace(/[\d.]+\)$/, `${opacity})`)};
-border: 1px solid rgba(255, 255, 255, 0.2);`}
+          {generateGlassCSS(blur, opacity, backgroundColor)}
         </code>
       </div>
     </div>
