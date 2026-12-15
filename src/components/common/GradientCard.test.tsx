@@ -16,7 +16,7 @@ describe('GradientCard', () => {
     const user = userEvent.setup();
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
     render(<GradientCard gradient={GRADIENT} />);
-    await user.click(screen.getAllByRole('button')[0]);
+    await user.click(screen.getByRole('button', { name: 'Copy CSS' }));
     expect(writeText).toHaveBeenCalledWith(`background: ${GRADIENT};`);
   });
 
@@ -24,7 +24,7 @@ describe('GradientCard', () => {
     const user = userEvent.setup();
     const onSave = vi.fn();
     render(<GradientCard gradient={GRADIENT} onSave={onSave} />);
-    await user.click(screen.getAllByRole('button')[1]);
+    await user.click(screen.getByRole('button', { name: 'Save gradient' }));
     expect(onSave).toHaveBeenCalledTimes(1);
   });
 });

@@ -1,10 +1,12 @@
 import { act, renderHook } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
-import { useLocalStorage } from './useLocalStorage';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { resetLocalStorageFallback, useLocalStorage } from './useLocalStorage';
 
 const KEY = 'color-lab-test';
 
 describe('useLocalStorage', () => {
+  afterEach(() => resetLocalStorageFallback());
+
   it('returns the initial value when nothing is stored', () => {
     const { result } = renderHook(() => useLocalStorage<string[]>(KEY, []));
     expect(result.current[0]).toEqual([]);
@@ -49,10 +51,41 @@ describe('useLocalStorage', () => {
   });
 
   it('falls back to the initial value when stored JSON is corrupt', () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {});
     window.localStorage.setItem(KEY, '{not json');
     const { result } = renderHook(() => useLocalStorage<string>(KEY, 'fallback'));
     expect(result.current[0]).toBe('fallback');
+  });
+
+  it('recovers from a corrupt stored value on the next write', () => {
+    window.localStorage.setItem(KEY, '{not json');
+    const { result } = renderHook(() => useLocalStorage<string[]>(KEY, []));
+    act(() => result.current[1](items => [...items, 'a']));
+    expect(result.current[0]).toEqual(['a']);
+    act(() => result.current[1]([]));
+    expect(JSON.parse(window.localStorage.getItem(KEY)!)).toEqual([]);
+  });
+
+  it('keeps working in memory when storage writes fail', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('quota', 'QuotaExceededError');
+    });
+    const { result } = renderHook(() => useLocalStorage<number[]>(KEY, []));
+    act(() => result.current[1]([1]));
+    act(() => result.current[1](items => [...items, 2]));
+    expect(result.current[0]).toEqual([1, 2]);
+    expect(error).toHaveBeenCalledTimes(1);
+  });
+
+  it('resets to the initial value when the key is removed in another tab', () => {
+    window.localStorage.setItem(KEY, '7');
+    const { result } = renderHook(() => useLocalStorage<number>(KEY, 0));
+    expect(result.current[0]).toBe(7);
+    act(() => {
+      window.localStorage.removeItem(KEY);
+      window.dispatchEvent(new StorageEvent('storage', { key: KEY, newValue: null }));
+    });
+    expect(result.current[0]).toBe(0);
   });
 
   it('returns a stable value reference between renders', () => {

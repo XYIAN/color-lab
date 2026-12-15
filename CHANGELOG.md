@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.0.0] - 2026-12-14
 
-Platform modernisation. No features removed; the app looks and behaves the same apart from the fixes below.
+Platform modernisation. No features removed. Apart from the fixes below, the visible differences are that themed PrimeReact buttons and inputs now render as the theme intends (see Changed).
 
 ### Changed
 
@@ -22,7 +22,7 @@ Platform modernisation. No features removed; the app looks and behaves the same 
 ### Added
 
 - GitHub Actions CI (lint, typecheck, tests, build) and Dependabot.
-- Vitest + React Testing Library suite (60 tests).
+- Vitest + React Testing Library suite (63 tests).
 - `useMounted` hook; `generateGlassStyle` / `generateGlassCSS` utilities.
 
 ### Fixed

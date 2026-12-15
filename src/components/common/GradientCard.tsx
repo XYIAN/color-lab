@@ -52,6 +52,7 @@ export function GradientCard({
             <Button
               icon={copied ? 'pi pi-check' : 'pi pi-copy'}
               onClick={copyToClipboard}
+              aria-label="Copy CSS"
               className="p-button-sm"
               text
               severity={copied ? 'success' : 'secondary'}
@@ -60,6 +61,7 @@ export function GradientCard({
               <Button
                 icon={isSaved ? 'pi pi-heart-fill' : 'pi pi-heart'}
                 onClick={onSave}
+                aria-label={isSaved ? 'Saved' : 'Save gradient'}
                 className="p-button-sm"
                 text
                 severity={isSaved ? 'danger' : 'secondary'}

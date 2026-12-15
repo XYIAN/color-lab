@@ -101,7 +101,7 @@ export default function ComponentsPage() {
   );
 
   // Reset component config when the theme changes (state adjusted during render, no effect)
-  const [appliedTheme, setAppliedTheme] = useState(currentTheme);
+  const [appliedTheme, setAppliedTheme] = useState('light');
   if (appliedTheme !== currentTheme) {
     setAppliedTheme(currentTheme);
     setComponentConfig(prev => ({

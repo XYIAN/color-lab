@@ -94,15 +94,19 @@ src/
 
 Tests sit next to the code they cover as `*.test.ts(x)`.
 
+## Why PrimeReact 10
+
+PrimeReact 11 moved from MIT to PrimeTek's commercial licence and needs a licence key at build time. This project is MIT and has no secrets, so it stays on the MIT-licensed, maintained 10.x line (`v10-stable`). Dependabot is configured to skip PrimeReact major versions.
+
 ## How styling is layered
 
 PrimeReact ships its own theme CSS, and Tailwind 4's preflight resets padding and margin on every element. `globals.css` declares the cascade order explicitly:
 
 ```css
-@layer theme, base, prime, components, utilities;
+@layer theme, base, prime, primereact, components, utilities;
 ```
 
-PrimeReact, PrimeIcons and PrimeFlex are imported into the `prime` layer, so they override the reset but a Tailwind utility on a component still wins.
+PrimeReact, PrimeIcons and PrimeFlex are imported into the `prime` layer, and `primereact` is the layer PrimeReact injects its structural CSS into at runtime. Both override the reset and sit below Tailwind utilities. One caveat: PrimeFlex utilities are `!important`, so where a class name exists in both (`p-4`, `px-8`), PrimeFlex's value applies.
 
 ## Deployment
 
