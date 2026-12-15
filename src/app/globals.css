@@ -1,12 +1,67 @@
-@import 'primereact/resources/themes/lara-light-blue/theme.css';
-@import 'primereact/resources/primereact.min.css';
-@import 'primeicons/primeicons.css';
-@import 'primeflex/primeflex.css';
+/*
+  Cascade order, lowest to highest priority. PrimeReact and PrimeFlex sit above
+  Tailwind's preflight (so the reset cannot strip component padding and margins)
+  and below Tailwind utilities (so a utility class on a component still wins).
+*/
+@layer theme, base, prime, components, utilities;
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'primereact/resources/themes/lara-light-blue/theme.css' layer(prime);
+@import 'primereact/resources/primereact.min.css' layer(prime);
+@import 'primeicons/primeicons.css' layer(prime);
+@import 'primeflex/primeflex.css' layer(prime);
 
+@import 'tailwindcss';
+
+@theme inline {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 @layer base {
   :root {
@@ -65,11 +120,6 @@
     font-feature-settings: 'rlig' 1, 'calt' 1;
   }
 
-  /* PrimeReact theme integration */
-  .p-component {
-    font-family: inherit;
-  }
-
   /* Custom scrollbar for webkit browsers */
   ::-webkit-scrollbar {
     width: 8px;
@@ -87,6 +137,13 @@
 
   ::-webkit-scrollbar-thumb:hover {
     background: hsl(var(--foreground));
+  }
+}
+
+/* PrimeReact theme integration: components inherit the app font */
+@layer prime {
+  .p-component {
+    font-family: inherit;
   }
 }
 

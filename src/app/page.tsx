@@ -128,17 +128,17 @@ export default function HomePage() {
           {/* Animated Background Elements */}
           <div className="absolute inset-0">
             <div
-              className="absolute top-20 left-20 w-32 h-32 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full opacity-20 blur-xl animate-pulse"
+              className="absolute top-20 left-20 w-32 h-32 bg-linear-to-br from-purple-400 to-pink-500 rounded-full opacity-20 blur-xl animate-pulse"
               style={parallaxStyle}
             />
             <div
-              className="absolute top-40 right-32 w-24 h-24 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full opacity-30 blur-lg animate-bounce"
+              className="absolute top-40 right-32 w-24 h-24 bg-linear-to-br from-blue-400 to-cyan-500 rounded-full opacity-30 blur-lg animate-bounce"
               style={{
                 transform: `translate(${mousePosition.x * -0.01}px, ${mousePosition.y * -0.01}px)`,
               }}
             />
             <div
-              className="absolute bottom-20 left-1/3 w-20 h-20 bg-gradient-to-br from-green-400 to-teal-500 rounded-full opacity-25 blur-md animate-spin"
+              className="absolute bottom-20 left-1/3 w-20 h-20 bg-linear-to-br from-green-400 to-teal-500 rounded-full opacity-25 blur-md animate-spin"
               style={{ animationDuration: '20s' }}
             />
           </div>
@@ -146,10 +146,10 @@ export default function HomePage() {
           {/* Main Hero Content */}
           <div className="relative z-10 text-center py-20">
             <div className="mb-8">
-              <h1 className="text-5xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent animate-pulse">
+              <h1 className="text-5xl md:text-8xl font-bold mb-6 bg-linear-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent animate-pulse">
                 Color Lab
               </h1>
-              <div className="w-24 h-1 bg-gradient-to-r from-purple-400 to-pink-500 mx-auto mb-6 rounded-full" />
+              <div className="w-24 h-1 bg-linear-to-r from-purple-400 to-pink-500 mx-auto mb-6 rounded-full" />
               <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
                 Create, explore, and save stunning gradients, glassmorphic effects, and customize
                 PrimeReact components with our comprehensive design system
@@ -160,7 +160,7 @@ export default function HomePage() {
             <div className="flex flex-wrap justify-center gap-4 mb-12">
               <button
                 onClick={scrollToGradientBuilder}
-                className="group relative px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 overflow-hidden"
+                className="group relative px-8 py-4 bg-linear-to-r from-purple-500 to-pink-500 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 overflow-hidden"
                 onMouseEnter={() => setActiveFeature('gradient')}
                 onMouseLeave={() => setActiveFeature(null)}
               >
@@ -168,12 +168,12 @@ export default function HomePage() {
                   <i className="pi pi-palette text-lg" />
                   Start Creating
                 </span>
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-linear-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </button>
 
               <button
                 onClick={scrollToComponents}
-                className="group relative px-8 py-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 overflow-hidden"
+                className="group relative px-8 py-4 bg-linear-to-r from-blue-500 to-cyan-500 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 overflow-hidden"
                 onMouseEnter={() => setActiveFeature('components')}
                 onMouseLeave={() => setActiveFeature(null)}
               >
@@ -181,7 +181,7 @@ export default function HomePage() {
                   <i className="pi pi-th-large text-lg" />
                   Component Lab
                 </span>
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-cyan-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-linear-to-r from-blue-600 to-cyan-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </button>
             </div>
 
@@ -190,13 +190,13 @@ export default function HomePage() {
               <div
                 className={`text-center p-6 rounded-2xl transition-all duration-300 ${
                   activeFeature === 'gradient'
-                    ? 'bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 scale-105'
+                    ? 'bg-linear-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 scale-105'
                     : 'bg-card/50 border border-border hover:border-purple-500/30'
                 }`}
                 onMouseEnter={() => setActiveFeature('gradient')}
                 onMouseLeave={() => setActiveFeature(null)}
               >
-                <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg">
+                <div className="w-16 h-16 bg-linear-to-br from-purple-400 to-pink-500 rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg">
                   <i className="pi pi-palette text-2xl text-white" />
                 </div>
                 <h3 className="font-bold text-lg mb-2">Gradient Builder</h3>
@@ -208,13 +208,13 @@ export default function HomePage() {
               <div
                 className={`text-center p-6 rounded-2xl transition-all duration-300 ${
                   activeFeature === 'glass'
-                    ? 'bg-gradient-to-br from-green-500/20 to-teal-500/20 border border-green-500/30 scale-105'
+                    ? 'bg-linear-to-br from-green-500/20 to-teal-500/20 border border-green-500/30 scale-105'
                     : 'bg-card/50 border border-border hover:border-green-500/30'
                 }`}
                 onMouseEnter={() => setActiveFeature('glass')}
                 onMouseLeave={() => setActiveFeature(null)}
               >
-                <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-teal-500 rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg">
+                <div className="w-16 h-16 bg-linear-to-br from-green-400 to-teal-500 rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg">
                   <i className="pi pi-eye text-2xl text-white" />
                 </div>
                 <h3 className="font-bold text-lg mb-2">Glass Effects</h3>
@@ -226,13 +226,13 @@ export default function HomePage() {
               <div
                 className={`text-center p-6 rounded-2xl transition-all duration-300 ${
                   activeFeature === 'components'
-                    ? 'bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/30 scale-105'
+                    ? 'bg-linear-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/30 scale-105'
                     : 'bg-card/50 border border-border hover:border-blue-500/30'
                 }`}
                 onMouseEnter={() => setActiveFeature('components')}
                 onMouseLeave={() => setActiveFeature(null)}
               >
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg">
+                <div className="w-16 h-16 bg-linear-to-br from-blue-400 to-cyan-500 rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg">
                   <i className="pi pi-th-large text-2xl text-white" />
                 </div>
                 <h3 className="font-bold text-lg mb-2">Component Lab</h3>
@@ -249,7 +249,7 @@ export default function HomePage() {
           {/* Gradient Builder */}
           <div id="gradient-builder" className="group">
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500" />
+              <div className="absolute inset-0 bg-linear-to-r from-purple-500/20 to-pink-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500" />
               <div className="relative">
                 <GradientBuilder onSave={handleSaveGradient} />
               </div>
@@ -259,7 +259,7 @@ export default function HomePage() {
           {/* Glassmorphism Preview */}
           <div id="glass-preview" className="group">
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-green-500/20 to-teal-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500" />
+              <div className="absolute inset-0 bg-linear-to-r from-green-500/20 to-teal-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500" />
               <div className="relative">
                 <GlassPreview onSave={handleSaveGlass} />
               </div>
@@ -270,7 +270,7 @@ export default function HomePage() {
         {/* Enhanced Quick Start Section */}
         <div className="mb-16">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
+            <h2 className="text-4xl font-bold mb-4 bg-linear-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
               Quick Start Guide
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -281,12 +281,12 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-6">
             <div
-              className="group relative p-10 rounded-2xl bg-gradient-to-br from-purple-500/10 to-pink-500/10 border border-purple-500/20 hover:border-purple-500/40 transition-all duration-300 hover:scale-105 cursor-pointer overflow-hidden"
+              className="group relative p-10 rounded-2xl bg-linear-to-br from-purple-500/10 to-pink-500/10 border border-purple-500/20 hover:border-purple-500/40 transition-all duration-300 hover:scale-105 cursor-pointer overflow-hidden"
               onClick={scrollToGradientBuilder}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-linear-to-br from-purple-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="relative z-10 text-center">
-                <div className="w-20 h-20 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+                <div className="w-20 h-20 bg-linear-to-br from-purple-400 to-pink-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
                   <i className="pi pi-palette text-3xl text-white" />
                 </div>
                 <h3 className="font-bold text-xl mb-3">Build Gradients</h3>
@@ -301,12 +301,12 @@ export default function HomePage() {
             </div>
 
             <div
-              className="group relative p-10 rounded-2xl bg-gradient-to-br from-green-500/10 to-teal-500/10 border border-green-500/20 hover:border-green-500/40 transition-all duration-300 hover:scale-105 cursor-pointer overflow-hidden"
+              className="group relative p-10 rounded-2xl bg-linear-to-br from-green-500/10 to-teal-500/10 border border-green-500/20 hover:border-green-500/40 transition-all duration-300 hover:scale-105 cursor-pointer overflow-hidden"
               onClick={scrollToGlassPreview}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 to-teal-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-linear-to-br from-green-500/5 to-teal-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="relative z-10 text-center">
-                <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-teal-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+                <div className="w-20 h-20 bg-linear-to-br from-green-400 to-teal-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
                   <i className="pi pi-eye text-3xl text-white" />
                 </div>
                 <h3 className="font-bold text-xl mb-3">Glass Effects</h3>
@@ -321,12 +321,12 @@ export default function HomePage() {
             </div>
 
             <div
-              className="group relative p-10 rounded-2xl bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border border-blue-500/20 hover:border-blue-500/40 transition-all duration-300 hover:scale-105 cursor-pointer overflow-hidden"
+              className="group relative p-10 rounded-2xl bg-linear-to-br from-blue-500/10 to-cyan-500/10 border border-blue-500/20 hover:border-blue-500/40 transition-all duration-300 hover:scale-105 cursor-pointer overflow-hidden"
               onClick={scrollToComponents}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-linear-to-br from-blue-500/5 to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="relative z-10 text-center">
-                <div className="w-20 h-20 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+                <div className="w-20 h-20 bg-linear-to-br from-blue-400 to-cyan-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
                   <i className="pi pi-th-large text-3xl text-white" />
                 </div>
                 <h3 className="font-bold text-xl mb-3">Component Lab</h3>
@@ -341,12 +341,12 @@ export default function HomePage() {
             </div>
 
             <div
-              className="group relative p-10 rounded-2xl bg-gradient-to-br from-red-500/10 to-pink-500/10 border border-red-500/20 hover:border-red-500/40 transition-all duration-300 hover:scale-105 cursor-pointer overflow-hidden"
+              className="group relative p-10 rounded-2xl bg-linear-to-br from-red-500/10 to-pink-500/10 border border-red-500/20 hover:border-red-500/40 transition-all duration-300 hover:scale-105 cursor-pointer overflow-hidden"
               onClick={scrollToSavedItems}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-red-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-linear-to-br from-red-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="relative z-10 text-center">
-                <div className="w-20 h-20 bg-gradient-to-br from-red-400 to-pink-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+                <div className="w-20 h-20 bg-linear-to-br from-red-400 to-pink-500 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300">
                   <i className="pi pi-heart text-3xl text-white" />
                 </div>
                 <h3 className="font-bold text-xl mb-3">Save & Share</h3>
@@ -366,7 +366,7 @@ export default function HomePage() {
         {mounted && savedItems.length > 0 && (
           <div id="saved-items" className="mb-16">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
+              <h2 className="text-4xl font-bold mb-4 bg-linear-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
                 Recently Saved
               </h2>
               <p className="text-xl text-muted-foreground">
@@ -390,7 +390,7 @@ export default function HomePage() {
                     return (
                       <div key={item.id} className="group">
                         <div className="relative">
-                          <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500" />
+                          <div className="absolute inset-0 bg-linear-to-r from-purple-500/20 to-pink-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500" />
                           <div className="relative">
                             <GradientCard
                               gradient={gradientCSS}
@@ -411,9 +411,9 @@ export default function HomePage() {
         {/* Call to Action Section */}
         <div className="text-center py-16">
           <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-pink-500/20 to-red-500/20 rounded-3xl blur-3xl" />
-            <div className="relative bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-red-500/10 rounded-3xl p-12 border border-purple-500/20">
-              <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent">
+            <div className="absolute inset-0 bg-linear-to-r from-purple-500/20 via-pink-500/20 to-red-500/20 rounded-3xl blur-3xl" />
+            <div className="relative bg-linear-to-r from-purple-500/10 via-pink-500/10 to-red-500/10 rounded-3xl p-12 border border-purple-500/20">
+              <h2 className="text-4xl font-bold mb-6 bg-linear-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent">
                 Ready to Create Something Amazing?
               </h2>
               <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
@@ -423,13 +423,13 @@ export default function HomePage() {
               <div className="flex flex-wrap justify-center gap-4">
                 <button
                   onClick={scrollToGradientBuilder}
-                  className="px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                  className="px-8 py-4 bg-linear-to-r from-purple-500 to-pink-500 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
                 >
                   Start Creating Now
                 </button>
                 <button
                   onClick={scrollToComponents}
-                  className="px-8 py-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                  className="px-8 py-4 bg-linear-to-r from-blue-500 to-cyan-500 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
                 >
                   Explore Components
                 </button>

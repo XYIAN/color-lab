@@ -163,7 +163,7 @@ export default function ComponentsPage() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-6xl font-bold mb-4 bg-linear-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent">
             Component Lab
           </h1>
           <p className="text-xl text-muted-foreground">

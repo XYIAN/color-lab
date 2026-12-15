@@ -20,7 +20,7 @@ export default function AboutPage() {
               className="mx-auto drop-shadow-2xl"
             />
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-linear-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent">
             About Color Lab
           </h1>
           <p className="text-xl text-muted-foreground">
@@ -80,7 +80,7 @@ export default function AboutPage() {
           <h2 className="text-2xl font-bold mb-6">Key Features</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+              <div className="w-16 h-16 bg-linear-to-br from-blue-400 to-purple-500 rounded-full mx-auto mb-4 flex items-center justify-center">
                 <i className="pi pi-mobile text-2xl text-white" />
               </div>
               <h3 className="font-semibold mb-2">Mobile-First Design</h3>
@@ -89,7 +89,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-teal-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+              <div className="w-16 h-16 bg-linear-to-br from-green-400 to-teal-500 rounded-full mx-auto mb-4 flex items-center justify-center">
                 <i className="pi pi-moon text-2xl text-white" />
               </div>
               <h3 className="font-semibold mb-2">Theme Switching</h3>
@@ -98,7 +98,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-br from-red-400 to-pink-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+              <div className="w-16 h-16 bg-linear-to-br from-red-400 to-pink-500 rounded-full mx-auto mb-4 flex items-center justify-center">
                 <i className="pi pi-download text-2xl text-white" />
               </div>
               <h3 className="font-semibold mb-2">Local Storage</h3>
