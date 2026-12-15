@@ -130,7 +130,7 @@ export default function SavedPage() {
         {/* Items Grid */}
         {savedItems.length === 0 ? (
           <div className="text-center py-16">
-            <div className="w-24 h-24 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full mx-auto mb-6 flex items-center justify-center">
+            <div className="w-24 h-24 bg-linear-to-br from-purple-400 to-pink-500 rounded-full mx-auto mb-6 flex items-center justify-center">
               <i className="pi pi-heart text-3xl text-white" />
             </div>
             <h2 className="text-2xl font-bold mb-4">No Saved Items Yet</h2>

@@ -71,7 +71,7 @@ export default function NotFound() {
         <div className="relative z-10 text-center max-w-2xl mx-auto p-8">
           {/* Animated 404 */}
           <div className="mb-8">
-            <h1 className="text-9xl md:text-[12rem] font-bold bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent animate-pulse">
+            <h1 className="text-9xl md:text-[12rem] font-bold bg-linear-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent animate-pulse">
               404
             </h1>
           </div>
@@ -104,7 +104,7 @@ export default function NotFound() {
 
           {/* Message */}
           <div className="mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-linear-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
               Oops! Color Not Found
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground mb-6">
@@ -146,20 +146,20 @@ export default function NotFound() {
 
           {/* Theme-aware decorative elements */}
           <div className="mt-12 flex justify-center space-x-4">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-red-400 to-pink-500 animate-pulse" />
+            <div className="w-16 h-16 rounded-full bg-linear-to-br from-red-400 to-pink-500 animate-pulse" />
             <div
-              className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 animate-pulse"
+              className="w-16 h-16 rounded-full bg-linear-to-br from-blue-400 to-purple-500 animate-pulse"
               style={{ animationDelay: '0.5s' }}
             />
             <div
-              className="w-16 h-16 rounded-full bg-gradient-to-br from-green-400 to-teal-500 animate-pulse"
+              className="w-16 h-16 rounded-full bg-linear-to-br from-green-400 to-teal-500 animate-pulse"
               style={{ animationDelay: '1s' }}
             />
           </div>
         </div>
 
         {/* Bottom decorative wave */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-linear-to-t from-background to-transparent" />
       </div>
     </PageWrapper>
   );

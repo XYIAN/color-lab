@@ -62,7 +62,7 @@ export function GlassPreview({
       {/* Preview Area */}
       <div className="relative mb-6">
         <div
-          className="w-full h-48 rounded-lg bg-gradient-to-br from-purple-400 via-pink-500 to-red-500"
+          className="w-full h-48 rounded-lg bg-linear-to-br from-purple-400 via-pink-500 to-red-500"
           style={{ backgroundImage: 'url(/bg-3.png)', backgroundSize: 'cover' }}
         />
         <div

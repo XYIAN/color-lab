@@ -14,7 +14,7 @@ export function PageWrapper({ children }: PageWrapperProps) {
   // Prevent hydration mismatch
   if (!mounted) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 relative overflow-hidden">
+      <div className="min-h-screen bg-linear-to-br from-purple-900 via-blue-900 to-indigo-900 relative overflow-hidden">
         <div className="relative z-10 flex">
           <main className="flex-1 lg:ml-64 min-h-screen p-4 lg:p-8">{children}</main>
         </div>
@@ -23,7 +23,7 @@ export function PageWrapper({ children }: PageWrapperProps) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 relative overflow-hidden">
+    <div className="min-h-screen bg-linear-to-br from-purple-900 via-blue-900 to-indigo-900 relative overflow-hidden">
       {/* Cosmic Background */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20 cosmic-bg"
