@@ -1,6 +1,7 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Providers } from '../lib/providers';
+import { SITE_URL } from '@/constants';
 import { Geist, Geist_Mono } from 'next/font/google';
 
 const geistSans = Geist({
@@ -14,6 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Color Lab',
   description:
     'Create, save, and explore stunning gradients, palettes, and glassmorphic themes. Mobile-first, interactive, and fully themed with PrimeReact.',

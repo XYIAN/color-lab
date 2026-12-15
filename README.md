@@ -1,347 +1,123 @@
-# Color Lab 🎨
+# Color Lab
 
-**Version 1.0.0** - A comprehensive design system for creating, customizing, and saving stunning gradients, glassmorphic effects, and PrimeReact components.
+[![CI](https://github.com/XYIAN/color-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/XYIAN/color-lab/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[![Next.js](https://img.shields.io/badge/Next.js-15.3.5-black)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.0.0-blue)](https://reactjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
-[![PrimeReact](https://img.shields.io/badge/PrimeReact-10.9.6-blue)](https://primereact.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.0-38B2AC)](https://tailwindcss.com/)
+A browser-based playground for building CSS gradients and glassmorphism effects, and for restyling PrimeReact components, with live preview and copy-ready CSS. Everything runs client-side; saved items live in `localStorage`.
 
-## ✨ Features
+**Live demo:** https://bubble-lab.netlify.app
 
-### 🎨 **Gradient Builder**
+## Features
 
-- **Live Preview**: Real-time gradient visualization
-- **Multiple Directions**: Linear and radial gradients
-- **Color Controls**: Up to 5 colors with color pickers and hex input
-- **Angle Control**: Precise angle adjustment for linear gradients
-- **Quick Palette**: Predefined color selection
-- **CSS Export**: Generated CSS code for easy implementation
-- **Save System**: Store your favorite gradients locally
+**Gradient builder** (`/`)
 
-### 🔮 **Glassmorphism Effects**
+- Linear and radial gradients with two to five colour stops
+- Angle slider (0–360°) plus preset angles
+- Colour pickers, hex input, a quick-colour palette and a randomiser
+- Generated `background:` CSS, with save to a local collection
 
-- **Blur Control**: Adjustable backdrop blur (0-50px)
-- **Opacity Settings**: Fine-tuned transparency control
-- **Real-time Preview**: See effects instantly
-- **CSS Generation**: Export glassmorphism styles
-- **Save & Share**: Store custom glass effects
+**Glassmorphism preview** (`/`)
 
-### 🧩 **Component Customization System** _(NEW in 1.0.0)_
+- Backdrop blur (0–50px) and opacity (0–1) controls over a sample background
+- Generated `backdrop-filter` / `background-color` / `border` CSS
 
-- **12 Component Types**: Card, Carousel, Accordion, Panel, Fieldset, TabView, DataTable, Chart, Button, Input, Dropdown, Slider
-- **Real-time Preview**: Live component updates as you customize
-- **Comprehensive Controls**:
-  - **Colors**: Background, text, border, primary colors
-  - **Typography**: Font family, size, weight, line height
-  - **Spacing**: Padding, margin, border radius
-  - **Effects**: Shadow, opacity, blur, animations
-  - **Layout**: Width, height, max dimensions
-  - **Content**: Title and description editing
-- **Sticky Customization Panel**: Always-visible controls
-- **CSS Export**: Generated styles for each component
-- **Save & Restore**: Component library with localStorage
+**Component Lab** (`/components`)
 
-### 🎭 **Advanced UI Features**
+- Twelve PrimeReact component types: Card, Carousel, Accordion, Panel, Fieldset, TabView, DataTable, Chart, Button, Input, Dropdown, Slider
+- Controls for colours, typography, spacing, effects, layout and content, with a live preview and generated CSS
+- Save customised components locally
 
-- **Responsive Design**: Mobile-first approach
-- **Dark/Light Themes**: Seamless theme switching
-- **Smooth Animations**: CSS animations and transitions
-- **Interactive Elements**: Hover effects and micro-interactions
-- **Accessibility**: Keyboard navigation and screen reader support
+**Saved collection** (`/saved`)
 
-## 🚀 Quick Start
+- Filter by type, sort by date or name, copy CSS, delete, clear all
 
-### Prerequisites
+**Also:** light and dark themes, responsive layout with a mobile drawer, and a small easter egg on the 404 page.
 
-- Node.js 18+
-- npm or yarn
+## Tech stack
 
-### Installation
+| Area      | Choice                                                        |
+| --------- | ------------------------------------------------------------- |
+| Framework | Next.js 16 (App Router, Turbopack), React 19, TypeScript 6    |
+| UI        | PrimeReact 10, PrimeIcons, PrimeFlex                          |
+| Styling   | Tailwind CSS 4 (CSS-first config in `src/app/globals.css`)    |
+| Theming   | next-themes                                                   |
+| Testing   | Vitest, React Testing Library, jsdom                          |
+| Tooling   | ESLint 10 (flat config), Prettier, GitHub Actions, Dependabot |
+| Runtime   | Node 26 (`.nvmrc`); `engines` allows Node 24+                 |
+
+## Getting started
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/color-lab.git
+git clone https://github.com/XYIAN/color-lab.git
 cd color-lab
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
+nvm use        # Node 26, from .nvmrc
+npm ci
+npm run dev    # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the app.
+No environment variables are required.
 
-### Build for Production
+## Scripts
 
-```bash
-# Build the application
-npm run build
+| Command                 | What it does               |
+| ----------------------- | -------------------------- |
+| `npm run dev`           | Start the dev server       |
+| `npm run build`         | Production build           |
+| `npm start`             | Serve the production build |
+| `npm run lint`          | ESLint                     |
+| `npm run typecheck`     | `tsc --noEmit`             |
+| `npm test`              | Run the Vitest suite once  |
+| `npm run test:watch`    | Vitest in watch mode       |
+| `npm run test:coverage` | Vitest with V8 coverage    |
 
-# Start production server
-npm start
-```
+CI runs lint, typecheck, tests and build on every pull request and on pushes to `main`.
 
-## 📱 Pages & Features
-
-### 🏠 **Home Page** (`/`)
-
-- **Gradient Builder**: Create stunning color transitions
-- **Glassmorphism Preview**: Design modern glass effects
-- **Interactive Quick Start**: Click to navigate to sections
-- **Recently Saved**: View your latest creations
-- **Smooth Scrolling**: Enhanced navigation experience
-
-### 🧩 **Components Lab** (`/components`) _(NEW)_
-
-- **Component Selector**: Choose from 12 PrimeReact components
-- **Real-time Customization**: Live preview with instant updates
-- **Advanced Controls**: Comprehensive styling options
-- **Save System**: Build your component library
-- **CSS Export**: Get production-ready styles
-
-### 💾 **Saved Items** (`/saved`)
-
-- **Gradient Gallery**: Browse saved gradients
-- **Glass Effects**: View saved glassmorphism styles
-- **Component Library**: Access saved components
-- **Filter & Sort**: Organize your creations
-- **Delete Options**: Manage your collection
-
-### ℹ️ **About** (`/about`)
-
-- **App Information**: Learn about Color Lab
-- **Usage Instructions**: How to use the app
-- **Feature Overview**: Complete feature list
-- **Tech Stack**: Technologies used
-- **Social Links**: Connect with the community
-
-## 🛠 Tech Stack
-
-### Core Framework
-
-- **[Next.js 15.3.5](https://nextjs.org/)** - React framework with App Router
-- **[React 19.0.0](https://reactjs.org/)** - UI library
-- **[TypeScript 5](https://www.typescriptlang.org/)** - Type safety
-
-### Styling & UI
-
-- **[Tailwind CSS 3.4.0](https://tailwindcss.com/)** - Utility-first CSS framework
-- **[PrimeReact 10.9.6](https://primereact.org/)** - UI component library
-- **[PrimeIcons 7.0.0](https://primereact.org/icons)** - Icon library
-- **[PrimeFlex 4.0.0](https://primereact.org/primeflex)** - CSS utility library
-
-### Theming & State
-
-- **[next-themes 0.4.6](https://github.com/pacocoursey/next-themes)** - Theme management
-- **[React Hook Form 7.60.0](https://react-hook-form.com/)** - Form handling
-- **[Zod 3.25.74](https://zod.dev/)** - Schema validation
-
-### Development Tools
-
-- **[ESLint](https://eslint.org/)** - Code linting
-- **[Prettier](https://prettier.io/)** - Code formatting
-- **[Sass](https://sass-lang.com/)** - CSS preprocessing
-
-## 🎨 Design System
-
-### Color Palette
-
-- **Primary**: Modern blue tones with gradient variations
-- **Secondary**: Complementary colors for accents
-- **Background**: Cosmic gradients with animated effects
-- **Text**: High contrast for accessibility
-
-### Typography
-
-- **Font Family**: Inter (primary), system fonts (fallback)
-- **Font Weights**: 100-800 with proper hierarchy
-- **Line Heights**: Optimized for readability
-
-### Spacing & Layout
-
-- **Grid System**: Responsive grid with Tailwind CSS
-- **Spacing Scale**: Consistent spacing using Tailwind utilities
-- **Border Radius**: Modern rounded corners
-- **Shadows**: Layered shadow system for depth
-
-### Animations
-
-- **Transitions**: Smooth 200ms transitions
-- **Hover Effects**: Interactive feedback
-- **Loading States**: Skeleton screens and spinners
-- **Micro-interactions**: Subtle animations for UX
-
-## 📁 Project Structure
+## Project structure
 
 ```
-color-lab/
-├── src/
-│   ├── app/                    # Next.js App Router pages
-│   │   ├── components/         # Components page
-│   │   ├── saved/             # Saved items page
-│   │   ├── about/             # About page
-│   │   ├── globals.css        # Global styles
-│   │   └── layout.tsx         # Root layout
-│   ├── components/            # React components
-│   │   ├── common/            # Shared components
-│   │   ├── components/        # Component customization
-│   │   ├── home/              # Home page components
-│   │   ├── layout/            # Layout components
-│   │   └── inputs/            # Input components
-│   ├── hooks/                 # Custom React hooks
-│   ├── lib/                   # Utility libraries
-│   │   └── providers/         # Context providers
-│   ├── types/                 # TypeScript type definitions
-│   ├── utils/                 # Utility functions
-│   └── constants/             # App constants
-├── public/                    # Static assets
-├── styles/                    # SCSS styles
-└── docs/                      # Documentation
+src/
+├── app/                  # Routes: /, /components, /saved, /about, not-found
+│   ├── globals.css       # Tailwind theme tokens, cascade layers, global styles
+│   ├── layout.tsx        # Root layout, fonts, metadata
+│   └── sitemap.ts        # Generated sitemap.xml
+├── components/
+│   ├── common/           # GradientCard, GlassPreview
+│   ├── components/       # Component Lab: selector, preview, customisation panel
+│   ├── home/             # GradientBuilder
+│   └── layout/           # PageWrapper, Sidebar
+├── constants/            # App constants, storage keys, links
+├── hooks/                # useLocalStorage, useMounted
+├── lib/providers/        # PrimeReact and theme providers
+├── types/                # Shared TypeScript types
+└── utils/                # Gradient and glass CSS generation, colour helpers
 ```
 
-## 🎯 Key Features
+Tests sit next to the code they cover as `*.test.ts(x)`.
 
-### **Gradient Builder**
+## Why PrimeReact 10
 
-```typescript
-// Example gradient configuration
-const gradient = {
-  colors: ['#FF6B6B', '#4ECDC4', '#45B7D1'],
-  direction: 'linear',
-  angle: 45,
-};
-```
+PrimeReact 11 moved from MIT to PrimeTek's commercial licence and needs a licence key at build time. This project is MIT and has no secrets, so it stays on the MIT-licensed, maintained 10.x line (`v10-stable`). Dependabot is configured to skip PrimeReact major versions.
 
-### **Glassmorphism Effects**
+## How styling is layered
+
+PrimeReact ships its own theme CSS, and Tailwind 4's preflight resets padding and margin on every element. `globals.css` declares the cascade order explicitly:
 
 ```css
-/* Generated CSS */
-backdrop-filter: blur(10px);
-background-color: rgba(255, 255, 255, 0.1);
-border: 1px solid rgba(255, 255, 255, 0.2);
+@layer theme, base, prime, primereact, components, utilities;
 ```
 
-### **Component Customization**
+PrimeReact, PrimeIcons and PrimeFlex are imported into the `prime` layer, and `primereact` is the layer PrimeReact injects its structural CSS into at runtime. Both override the reset and sit below Tailwind utilities. One caveat: PrimeFlex utilities are `!important`, so where a class name exists in both (`p-4`, `px-8`), PrimeFlex's value applies.
 
-```typescript
-// Component configuration
-const componentConfig = {
-  type: 'card',
-  styles: {
-    backgroundColor: '#ffffff',
-    textColor: '#000000',
-    borderRadius: '12px',
-    shadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
-  },
-};
-```
+## Deployment
 
-## 🔧 Configuration
+The repo is linked to Netlify, which builds `main` and creates a deploy preview for each pull request. [`netlify.toml`](netlify.toml) pins the build to Node 26. Any host that runs Next.js works; there is no server-side state.
 
-### Environment Variables
+## Contributing
 
-```bash
-# .env.local
-NEXT_PUBLIC_APP_NAME=Color Lab
-NEXT_PUBLIC_APP_VERSION=1.0.0
-```
+1. Fork and create a feature branch.
+2. `npm run lint && npm run typecheck && npm test && npm run build` should pass.
+3. Open a pull request with a [conventional commit](https://www.conventionalcommits.org/) title.
 
-### Tailwind Configuration
+## License
 
-```typescript
-// tailwind.config.ts
-const config: Config = {
-  content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
-  theme: {
-    extend: {
-      colors: {
-        border: 'hsl(var(--border))',
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
-        // ... more color definitions
-      },
-    },
-  },
-};
-```
-
-## 🚀 Deployment
-
-### Vercel (Recommended)
-
-```bash
-# Install Vercel CLI
-npm i -g vercel
-
-# Deploy
-vercel
-```
-
-### Netlify
-
-```bash
-# Build the project
-npm run build
-
-# Deploy to Netlify
-netlify deploy --prod --dir=out
-```
-
-### Docker
-
-```dockerfile
-FROM node:18-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci --only=production
-COPY . .
-RUN npm run build
-EXPOSE 3000
-CMD ["npm", "start"]
-```
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-### Development Guidelines
-
-- Follow TypeScript best practices
-- Use Prettier for code formatting
-- Write meaningful commit messages
-- Test on multiple devices and browsers
-- Ensure accessibility compliance
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **[PrimeReact](https://primereact.org/)** for the excellent UI component library
-- **[Tailwind CSS](https://tailwindcss.com/)** for the utility-first CSS framework
-- **[Next.js](https://nextjs.org/)** for the amazing React framework
-- **[Vercel](https://vercel.com/)** for the deployment platform
-
-## 📞 Support
-
-- **Issues**: [GitHub Issues](https://github.com/yourusername/color-lab/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/color-lab/discussions)
-- **Email**: support@colorlab.com
-
----
-
-**Made with ❤️ by the Color Lab Team**
-
-_Version 1.0.0 - Complete Design System Release_
+[MIT](LICENSE)

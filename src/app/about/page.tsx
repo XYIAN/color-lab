@@ -13,7 +13,7 @@ export default function AboutPage() {
         <div className="text-center mb-12">
           <div className="mb-6">
             <Image
-              src="/icon-2.png"
+              src="/icon-2.webp"
               alt="Color Lab"
               width={120}
               height={120}
@@ -37,7 +37,7 @@ export default function AboutPage() {
             experiment with glassmorphism effects, and build beautiful color palettes with ease.
           </p>
           <p className="text-lg text-muted-foreground">
-            Built with modern web technologies including Next.js 15, PrimeReact, and Tailwind CSS,
+            Built with modern web technologies including Next.js 16, PrimeReact, and Tailwind CSS,
             Color Lab provides a smooth, responsive experience across all devices.
           </p>
         </div>
@@ -118,21 +118,21 @@ export default function AboutPage() {
               label="Follow me on GitHub @XYIAN"
               severity="info"
               className="px-6 py-3"
-              onClick={() => window.open(SOCIAL_LINKS.GITHUB, '_blank')}
+              onClick={() => window.open(SOCIAL_LINKS.GITHUB, '_blank', 'noopener,noreferrer')}
             />
             <Button
-              icon="pi pi-linkedin"
-              label="Connect on LinkedIn"
+              icon="pi pi-code"
+              label="View the Source"
               severity="secondary"
               className="px-6 py-3"
-              onClick={() => window.open(SOCIAL_LINKS.LINKEDIN, '_blank')}
+              onClick={() => window.open(SOCIAL_LINKS.REPO, '_blank', 'noopener,noreferrer')}
             />
             <Button
               icon="pi pi-globe"
               label="Visit Website"
               severity="success"
               className="px-6 py-3"
-              onClick={() => window.open(SOCIAL_LINKS.WEBSITE, '_blank')}
+              onClick={() => window.open(SOCIAL_LINKS.WEBSITE, '_blank', 'noopener,noreferrer')}
             />
           </div>
         </div>
@@ -142,7 +142,7 @@ export default function AboutPage() {
           <h2 className="text-2xl font-bold mb-6">Built With</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="text-center p-4 bg-muted rounded-lg">
-              <div className="text-lg font-semibold text-blue-500">Next.js 15</div>
+              <div className="text-lg font-semibold text-blue-500">Next.js 16</div>
               <div className="text-sm text-muted-foreground">App Router</div>
             </div>
             <div className="text-center p-4 bg-muted rounded-lg">

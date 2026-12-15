@@ -26,15 +26,11 @@ export function GradientBuilder({ onSave }: GradientBuilderProps) {
   };
 
   const removeColor = (index: number) => {
-    if (colors.length > 2) {
-      setColors(colors.filter((_, i) => i !== index));
-    }
+    setColors(current => (current.length > 2 ? current.filter((_, i) => i !== index) : current));
   };
 
   const updateColor = (index: number, color: string) => {
-    const newColors = [...colors];
-    newColors[index] = color;
-    setColors(newColors);
+    setColors(current => current.map((existing, i) => (i === index ? color : existing)));
   };
 
   const randomizeGradient = () => {
@@ -135,7 +131,9 @@ export function GradientBuilder({ onSave }: GradientBuilderProps) {
 
         {/* Color Controls */}
         <div>
-          <label className="block text-sm font-medium mb-2">Colors ({colors.length}/{MAX_COLORS})</label>
+          <label className="block text-sm font-medium mb-2">
+            Colors ({colors.length}/{MAX_COLORS})
+          </label>
           <div className="space-y-3">
             {colors.map((color, index) => (
               <div key={index} className="flex items-center gap-3">

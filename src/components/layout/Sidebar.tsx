@@ -47,7 +47,7 @@ export function Sidebar() {
         <div className="flex flex-col h-full">
           {/* Logo */}
           <div className="flex items-center gap-2 mb-8">
-            <Image src="/icon-1.png" alt="Color Lab" width={32} height={32} />
+            <Image src="/icon-1.webp" alt="Color Lab" width={32} height={32} />
             <h1 className="text-xl font-bold">Color Lab</h1>
           </div>
 
@@ -95,7 +95,7 @@ export function Sidebar() {
         <div className="flex flex-col h-full">
           {/* Logo */}
           <div className="flex items-center gap-2 mb-8">
-            <Image src="/icon-1.png" alt="Color Lab" width={32} height={32} />
+            <Image src="/icon-1.webp" alt="Color Lab" width={32} height={32} />
             <h1 className="text-xl font-bold">Color Lab</h1>
           </div>
 

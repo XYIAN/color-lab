@@ -10,7 +10,7 @@ import { PageWrapper } from '@/components/layout/PageWrapper';
 import { GradientCard } from '@/components/common/GradientCard';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import { SavedItem, Gradient, GlassEffect } from '@/types';
-import { generateGradientCSS } from '@/utils/gradientUtils';
+import { generateGlassCSS, generateGlassStyle, generateGradientCSS } from '@/utils/gradientUtils';
 import { STORAGE_KEYS } from '@/constants';
 
 export default function SavedPage() {
@@ -194,19 +194,10 @@ export default function SavedPage() {
                     </div>
                     <div
                       className="w-full h-32 rounded-lg mb-3"
-                      style={{
-                        backdropFilter: `blur(${glass.blur}px)`,
-                        backgroundColor: glass.backgroundColor.replace(
-                          /[\d.]+\)$/,
-                          `${glass.opacity})`
-                        ),
-                        border: '1px solid rgba(255, 255, 255, 0.2)',
-                      }}
+                      style={generateGlassStyle(glass.blur, glass.opacity, glass.backgroundColor)}
                     />
                     <code className="text-sm bg-muted p-2 rounded block overflow-x-auto">
-                      {`backdrop-filter: blur(${glass.blur}px);
-background-color: ${glass.backgroundColor.replace(/[\d.]+\)$/, `${glass.opacity})`)};
-border: 1px solid rgba(255, 255, 255, 0.2);`}
+                      {generateGlassCSS(glass.blur, glass.opacity, glass.backgroundColor)}
                     </code>
                   </div>
                 );

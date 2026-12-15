@@ -2,8 +2,10 @@
   Cascade order, lowest to highest priority. PrimeReact and PrimeFlex sit above
   Tailwind's preflight (so the reset cannot strip component padding and margins)
   and below Tailwind utilities (so a utility class on a component still wins).
+  `primereact` is the layer PrimeReact injects its structural CSS into at runtime;
+  naming it here keeps it below utilities instead of being appended last.
 */
-@layer theme, base, prime, components, utilities;
+@layer theme, base, prime, primereact, components, utilities;
 
 @import 'primereact/resources/themes/lara-light-blue/theme.css' layer(prime);
 @import 'primereact/resources/primereact.min.css' layer(prime);
@@ -425,10 +427,21 @@
   color: hsl(var(--primary));
 }
 
-/* Smooth Transitions for All Elements */
-* {
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
-    box-shadow 0.2s ease;
+/*
+  Smooth colour transitions for all elements. Kept in the base layer so Tailwind
+  transition/duration utilities and PrimeReact's own transitions override it.
+*/
+@layer base {
+  * {
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  /* Tailwind 4's preflight no longer gives buttons a pointer cursor */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 /* Enhanced PrimeReact Components */
