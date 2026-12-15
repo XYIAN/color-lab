@@ -4,9 +4,25 @@ import { useState, useEffect } from 'react';
 import { Button } from 'primereact/button';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { PageWrapper } from '@/components/layout/PageWrapper';
 
+// Deterministic pseudo-random particle layout: stable across server and client renders.
+const PARTICLES = Array.from({ length: 20 }, (_, i) => {
+  const rand = (salt: number) => {
+    const x = Math.sin((i + 1) * salt) * 10000;
+    return x - Math.floor(x);
+  };
+  return {
+    left: `${(rand(12.9898) * 100).toFixed(2)}%`,
+    top: `${(rand(78.233) * 100).toFixed(2)}%`,
+    animationDelay: `${(rand(37.719) * 3).toFixed(2)}s`,
+    animationDuration: `${(2 + rand(4.581) * 2).toFixed(2)}s`,
+  };
+});
+
 export default function NotFound() {
+  const router = useRouter();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [clickCount, setClickCount] = useState(0);
   useEffect(() => {
@@ -22,7 +38,7 @@ export default function NotFound() {
     setClickCount(prev => prev + 1);
     if (clickCount >= 4) {
       // Easter egg: redirect to home after 5 clicks
-      window.location.href = '/';
+      router.push('/');
     }
   };
 
@@ -42,16 +58,11 @@ export default function NotFound() {
 
         {/* Floating Particles */}
         <div className="absolute inset-0 pointer-events-none">
-          {Array.from({ length: 20 }).map((_, i) => (
+          {PARTICLES.map((style, i) => (
             <div
               key={i}
               className="absolute w-2 h-2 bg-white rounded-full opacity-20 animate-pulse"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 3}s`,
-                animationDuration: `${2 + Math.random() * 2}s`,
-              }}
+              style={style}
             />
           ))}
         </div>
@@ -118,7 +129,7 @@ export default function NotFound() {
               icon="pi pi-heart"
               className="px-8 py-3 text-lg font-semibold"
               severity="secondary"
-              onClick={() => (window.location.href = '/saved')}
+              onClick={() => router.push('/saved')}
             />
           </div>
 

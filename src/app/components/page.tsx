@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Toast } from 'primereact/toast';
 import { useRef } from 'react';
 import { useTheme } from 'next-themes';
@@ -9,6 +9,7 @@ import { CustomizationPanel } from '@/components/components/CustomizationPanel';
 import { ComponentPreview } from '@/components/components/ComponentPreview';
 import { ComponentSelector } from '@/components/components/ComponentSelector';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
+import { useMounted } from '@/hooks/useMounted';
 import { ComponentConfig, ComponentType, ComponentStyles, ComponentContent } from '@/types';
 import { STORAGE_KEYS } from '@/constants';
 
@@ -87,8 +88,11 @@ export default function ComponentsPage() {
   const toast = useRef<Toast>(null);
   const { resolvedTheme } = useTheme();
   const [selectedComponent, setSelectedComponent] = useState<ComponentType>('card');
+  const mounted = useMounted();
+  // Server render and hydration always use the light defaults; the stored theme applies after mount.
+  const currentTheme = mounted ? resolvedTheme || 'light' : 'light';
   const [componentConfig, setComponentConfig] = useState<ComponentConfig>(() =>
-    getDefaultConfig('card', resolvedTheme || 'light')
+    getDefaultConfig('card', 'light')
   );
 
   const [savedComponents, setSavedComponents] = useLocalStorage<ComponentConfig[]>(
@@ -96,15 +100,16 @@ export default function ComponentsPage() {
     []
   );
 
-  // Reset component config when theme changes
-  useEffect(() => {
-    const currentTheme = resolvedTheme || 'light';
+  // Reset component config when the theme changes (state adjusted during render, no effect)
+  const [appliedTheme, setAppliedTheme] = useState(currentTheme);
+  if (appliedTheme !== currentTheme) {
+    setAppliedTheme(currentTheme);
     setComponentConfig(prev => ({
       ...getDefaultConfig(prev.type, currentTheme),
       id: prev.id,
       name: prev.name,
     }));
-  }, [resolvedTheme]);
+  }
 
   const handleStyleChange = (property: keyof ComponentStyles, value: string | number) => {
     setComponentConfig(prev => ({
@@ -148,7 +153,6 @@ export default function ComponentsPage() {
 
   const handleComponentTypeChange = (type: ComponentType) => {
     setSelectedComponent(type);
-    const currentTheme = resolvedTheme || 'light';
     setComponentConfig(getDefaultConfig(type, currentTheme));
   };
 

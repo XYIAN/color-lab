@@ -2,11 +2,13 @@
 
 import { Toast } from 'primereact/toast';
 import { useRef, useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { PageWrapper } from '@/components/layout/PageWrapper';
 import { GradientBuilder } from '@/components/home/GradientBuilder';
 import { GlassPreview } from '@/components/common/GlassPreview';
 import { GradientCard } from '@/components/common/GradientCard';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
+import { useMounted } from '@/hooks/useMounted';
 import { Gradient, SavedItem } from '@/types';
 import { generateGradientCSS } from '@/utils/gradientUtils';
 import { STORAGE_KEYS } from '@/constants';
@@ -19,7 +21,8 @@ export default function HomePage() {
   );
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [activeFeature, setActiveFeature] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
+  const router = useRouter();
 
   // Mouse tracking for parallax effects
   useEffect(() => {
@@ -29,11 +32,6 @@ export default function HomePage() {
 
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  // Set mounted state to prevent hydration mismatch
-  useEffect(() => {
-    setMounted(true);
   }, []);
 
   const handleSaveGradient = (gradient: Gradient) => {
@@ -107,12 +105,12 @@ export default function HomePage() {
       element?.scrollIntoView({ behavior: 'smooth' });
     } else {
       // If no saved items, scroll to the saved page
-      window.location.href = '/saved';
+      router.push('/saved');
     }
   };
 
   const scrollToComponents = () => {
-    window.location.href = '/components';
+    router.push('/components');
   };
 
   // Parallax effect for the hero section
