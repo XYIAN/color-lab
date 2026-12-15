@@ -1,6 +1,7 @@
 'use client';
 
-import { ReactNode, useEffect, useState } from 'react';
+import { ReactNode } from 'react';
+import { useMounted } from '@/hooks/useMounted';
 import { Sidebar } from './Sidebar';
 
 interface PageWrapperProps {
@@ -8,11 +9,7 @@ interface PageWrapperProps {
 }
 
 export function PageWrapper({ children }: PageWrapperProps) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   // Prevent hydration mismatch
   if (!mounted) {

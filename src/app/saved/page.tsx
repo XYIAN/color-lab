@@ -5,6 +5,7 @@ import { Button } from 'primereact/button';
 import { Dropdown } from 'primereact/dropdown';
 import { Toast } from 'primereact/toast';
 import { useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import { PageWrapper } from '@/components/layout/PageWrapper';
 import { GradientCard } from '@/components/common/GradientCard';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
@@ -14,6 +15,7 @@ import { STORAGE_KEYS } from '@/constants';
 
 export default function SavedPage() {
   const toast = useRef<Toast>(null);
+  const router = useRouter();
   const [savedItems, setSavedItems] = useLocalStorage<SavedItem[]>(
     STORAGE_KEYS.SAVED_GRADIENTS,
     []
@@ -139,7 +141,7 @@ export default function SavedPage() {
               label="Go to Color Lab"
               icon="pi pi-palette"
               severity="info"
-              onClick={() => (window.location.href = '/')}
+              onClick={() => router.push('/')}
             />
           </div>
         ) : filteredItems.length === 0 ? (
