@@ -7,7 +7,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Global styles only - component styles are in src/styles/components.scss */
 
 @layer base {
   :root {
