@@ -12,6 +12,9 @@ updates:
       # PrimeReact 11+ is commercially licensed and needs a licence key; stay on MIT 10.x
       - dependency-name: primereact
         update-types: ['version-update:semver-major']
+      # PrimeIcons 8+ moved from MIT to the commercial PrimeUI licence; stay on 7.x (MIT).
+      - dependency-name: primeicons
+        versions: ['>=8']
       # eslint-config-next 16 supports TypeScript < 6.1
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
